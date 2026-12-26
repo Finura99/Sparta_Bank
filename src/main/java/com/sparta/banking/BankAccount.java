@@ -1,6 +1,7 @@
 package com.sparta.banking;
 
 import java.math.BigDecimal;
+import java.util.Objects;
 
 public abstract class BankAccount {
 
@@ -11,12 +12,24 @@ public abstract class BankAccount {
 
     protected BankAccount(String accountNumber, String accountHolder, BigDecimal balance) {
 
-        // validations needed within the constructor
+
+        if (accountNumber == null || accountNumber.isBlank()) {
+            throw new IllegalArgumentException("Account Number cannot be empty");
+        }
+
+        if (accountHolder == null || accountHolder.isBlank()) {
+            throw new IllegalArgumentException("Account name cannot be empty");
+        }
+
+        if (balance == null || balance.compareTo(BigDecimal.ZERO) < 0) {
+            throw new IllegalArgumentException("Balance cannot be null or negative");
+        }
 
 
         this.accountNumber = accountNumber;
         this.accountHolder = accountHolder;
         this.balance = balance;
+
     }
 
 
