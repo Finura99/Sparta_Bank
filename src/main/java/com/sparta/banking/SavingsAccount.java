@@ -1,0 +1,24 @@
+package com.sparta.banking;
+
+import java.math.BigDecimal;
+
+public class SavingsAccount extends BankAccount {
+
+    private final BigDecimal interestRate;
+
+    public SavingsAccount (String accountNumber, String accountHolder,
+                           BigDecimal balance, BigDecimal interestRate) {
+
+        super(accountNumber, accountHolder, balance);
+
+        if (interestRate == null || interestRate.compareTo(BigDecimal.ZERO) < 0) {
+            throw new IllegalArgumentException("Interest rate cannot be null or negative");
+        }
+
+        this.interestRate = interestRate;
+    }
+
+    public BigDecimal getInterestRate() {
+        return interestRate;
+    }
+}
