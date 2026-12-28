@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class BankAccountTest {
@@ -68,5 +69,36 @@ public class BankAccountTest {
                         BigDecimal.valueOf(-1), BigDecimal.ZERO);
         });
     }
+
+    @Test
+    @DisplayName("Account can be opened with zero balance")
+    void shouldAllowZeroOpeningBalance() {
+
+        // Arrange and Act
+        CurrentAccount account = new CurrentAccount(
+                "00123456", "Arya", BigDecimal.ZERO, BigDecimal.ZERO
+        );
+
+        // Assert
+        assertEquals(BigDecimal.ZERO, account.getBalance());
+    }
+
+    @Test
+    @DisplayName("Account stores valid details correctly")
+    void shouldStoreValidAccount() {
+
+        //Arrange and Act
+        CurrentAccount account = new CurrentAccount("00123456", "Arya",
+                BigDecimal.valueOf(500), BigDecimal.valueOf(200));
+
+
+
+        assertEquals("00123456", account.getAccountNumber());
+        assertEquals("Arya", account.getAccountHolder());
+        assertEquals(BigDecimal.valueOf(500), account.getBalance());
+        assertEquals(BigDecimal.valueOf(200), account.getOverdraftLimit());
+    }
+
+
 
 }
