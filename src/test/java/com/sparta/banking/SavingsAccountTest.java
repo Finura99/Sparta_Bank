@@ -90,4 +90,70 @@ class SavingsAccountTest {
 
         assertEquals(BigDecimal.valueOf(500), account.getBalance());
     }
+
+    @Test
+    @DisplayName("Calculates interest correctly")
+    void shouldCalculateInterestCorrectly() {
+        SavingsAccount account = new SavingsAccount(
+                "00123456", "Arya",
+                BigDecimal.valueOf(1000), BigDecimal.valueOf(5));
+
+        BigDecimal interest = account.calculateInterest();
+
+        assertEquals(new BigDecimal("50.00"), interest);
+    }
+
+    @Test
+    @DisplayName("Calculates fractional interest rates correctly")
+    void shouldCalculateFractionalInterest() {
+        SavingsAccount account = new SavingsAccount(
+                "00123456", "Arya",
+                BigDecimal.valueOf(500), new BigDecimal("2.5"));
+
+        BigDecimal interest = account.calculateInterest();
+
+        assertEquals(new BigDecimal("12.50"), interest);
+    }
+
+    @Test
+    @DisplayName("Zero balance returns zero interest")
+    void shouldReturnZeroInterestWhenBalanceIsZero() {
+        SavingsAccount account = new SavingsAccount(
+                "00123456", "Arya",
+                BigDecimal.ZERO, BigDecimal.valueOf(5));
+
+        assertEquals(new BigDecimal("0.00"), account.calculateInterest());
+    }
+
+    @Test
+    @DisplayName("Zero interest rate returns zero interest")
+    void shouldReturnZeroWhenInterestRateIsZero() {
+        SavingsAccount account = new SavingsAccount(
+                "00123456", "Arya",
+                BigDecimal.valueOf(500), BigDecimal.ZERO);
+
+        assertEquals(new BigDecimal("0.00"), account.calculateInterest());
+    }
+
+    @Test
+    @DisplayName("Rounds interest using HALF_EVEN")
+    void shouldRoundInterestUsingHalfEven() {
+        SavingsAccount account = new SavingsAccount(
+                "00123456", "Arya",
+                new BigDecimal("246.90"), BigDecimal.valueOf(5));
+
+        assertEquals(new BigDecimal("12.34"), account.calculateInterest());
+    }
+
+    @Test
+    @DisplayName("Calculating interest does not modify the balance")
+    void shouldNotModifyBalanceWhenCalculatingInterest() {
+        SavingsAccount account = new SavingsAccount(
+                "00123456", "Arya",
+                BigDecimal.valueOf(1000), BigDecimal.valueOf(5));
+
+        account.calculateInterest();
+
+        assertEquals(BigDecimal.valueOf(1000), account.getBalance());
+    }
 }

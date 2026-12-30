@@ -1,6 +1,7 @@
 package com.sparta.banking;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 
 public class SavingsAccount extends BankAccount {
 
@@ -27,6 +28,16 @@ public class SavingsAccount extends BankAccount {
         return BigDecimal.ZERO;
     }
     // Savings account cannot go below zero
+
+    public BigDecimal calculateInterest() {
+
+        BigDecimal calculatedInterest = getBalance().multiply(interestRate)
+                                        .divide(BigDecimal.valueOf(100))
+                                        .setScale(2, RoundingMode.HALF_EVEN);
+
+        return calculatedInterest;
+
+    }
 }
 
 
