@@ -165,6 +165,43 @@ public class BankAccountTest {
         assertEquals(BigDecimal.valueOf(500), account.getBalance());
     }
 
+    @Test
+    @DisplayName("Withdrawal amount cannot be null")
+    void shouldThrowWhenWithdrawalIsNull() {
+        BankAccount account = new CurrentAccount(
+                "00123456", "Arya",
+                BigDecimal.valueOf(500), BigDecimal.ZERO);
 
+        assertThrows(IllegalArgumentException.class, () ->
+                account.withdraw(null));
+
+        assertEquals(BigDecimal.valueOf(500), account.getBalance());
+    }
+
+    @Test
+    @DisplayName("Withdrawal amount cannot be zero")
+    void shouldThrowWhenWithdrawalIsZero() {
+        BankAccount account = new CurrentAccount(
+                "00123456", "Arya",
+                BigDecimal.valueOf(500), BigDecimal.ZERO);
+
+        assertThrows(IllegalArgumentException.class, () ->
+                account.withdraw(BigDecimal.ZERO));
+
+        assertEquals(BigDecimal.valueOf(500), account.getBalance());
+    }
+
+    @Test
+    @DisplayName("Withdrawal amount cannot be negative")
+    void shouldThrowWhenWithdrawalIsNegative() {
+        BankAccount account = new CurrentAccount(
+                "00123456", "Arya",
+                BigDecimal.valueOf(500), BigDecimal.ZERO);
+
+        assertThrows(IllegalArgumentException.class, () ->
+                account.withdraw(BigDecimal.valueOf(-50)));
+
+        assertEquals(BigDecimal.valueOf(500), account.getBalance());
+    }
 
 }

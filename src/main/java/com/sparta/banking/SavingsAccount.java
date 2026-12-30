@@ -6,8 +6,8 @@ public class SavingsAccount extends BankAccount {
 
     private final BigDecimal interestRate;
 
-    public SavingsAccount (String accountNumber, String accountHolder,
-                           BigDecimal balance, BigDecimal interestRate) {
+    public SavingsAccount(String accountNumber, String accountHolder,
+                          BigDecimal balance, BigDecimal interestRate) {
 
         super(accountNumber, accountHolder, balance);
 
@@ -21,4 +21,12 @@ public class SavingsAccount extends BankAccount {
     public BigDecimal getInterestRate() {
         return interestRate;
     }
+
+    @Override
+    protected BigDecimal getMinBalance() {
+        return BigDecimal.ZERO;
+    }
+    // Savings account cannot go below zero
 }
+
+

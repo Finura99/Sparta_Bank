@@ -21,4 +21,11 @@ public class CurrentAccount extends BankAccount {
     public BigDecimal getOverdraftLimit() {
         return overdraftLimit;
     }
+
+    @Override
+    protected BigDecimal getMinBalance() {
+        return overdraftLimit.negate();
+    }
+
+
 }

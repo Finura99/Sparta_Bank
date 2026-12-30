@@ -53,4 +53,41 @@ class SavingsAccountTest {
 
         assertEquals(new BigDecimal("2.5"), account.getInterestRate());
     }
+
+    @Test
+    @DisplayName("Withdrawal reduces the savings balance")
+    void shouldWithdrawWithinBalance() {
+        SavingsAccount account = new SavingsAccount(
+                "00123456", "Arya",
+                BigDecimal.valueOf(500), BigDecimal.valueOf(5));
+
+        account.withdraw(BigDecimal.valueOf(100));
+
+        assertEquals(BigDecimal.valueOf(400), account.getBalance());
+    }
+
+    @Test
+    @DisplayName("Withdrawal can reduce the balance to zero")
+    void shouldAllowFullBalanceWithdrawal() {
+        SavingsAccount account = new SavingsAccount(
+                "00123456", "Arya",
+                BigDecimal.valueOf(500), BigDecimal.valueOf(5));
+
+        account.withdraw(BigDecimal.valueOf(500));
+
+        assertEquals(BigDecimal.ZERO, account.getBalance());
+    }
+
+    @Test
+    @DisplayName("Savings account cannot become overdrawn")
+    void shouldThrowWhenWithdrawalExceedsBalance() {
+        SavingsAccount account = new SavingsAccount(
+                "00123456", "Arya",
+                BigDecimal.valueOf(500), BigDecimal.valueOf(5));
+
+        assertThrows(IllegalStateException.class, () ->
+                account.withdraw(BigDecimal.valueOf(501)));
+
+        assertEquals(BigDecimal.valueOf(500), account.getBalance());
+    }
 }

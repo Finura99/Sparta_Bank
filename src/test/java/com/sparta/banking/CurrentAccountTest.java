@@ -43,4 +43,53 @@ class CurrentAccountTest {
         // Assert
         assertEquals(BigDecimal.ZERO, account.getOverdraftLimit());
     }
+
+    @Test
+    @DisplayName("Withdrawal reduces the balance")
+    void shouldWithdrawWithinBalance() {
+        CurrentAccount account = new CurrentAccount(
+                "00123456", "Arya",
+                BigDecimal.valueOf(500), BigDecimal.valueOf(200));
+
+        account.withdraw(BigDecimal.valueOf(100));
+
+        assertEquals(BigDecimal.valueOf(400), account.getBalance());
+    }
+
+    @Test
+    @DisplayName("Withdrawal can use the overdraft")
+    void shouldAllowWithdrawalIntoOverdraft() {
+        CurrentAccount account = new CurrentAccount(
+                "00123456", "Arya",
+                BigDecimal.valueOf(500), BigDecimal.valueOf(200));
+
+        account.withdraw(BigDecimal.valueOf(600));
+
+        assertEquals(BigDecimal.valueOf(-100), account.getBalance());
+    }
+
+    @Test
+    @DisplayName("Withdrawal can reach the exact overdraft limit")
+    void shouldAllowWithdrawalToOverdraftLimit() {
+        CurrentAccount account = new CurrentAccount(
+                "00123456", "Arya",
+                BigDecimal.valueOf(500), BigDecimal.valueOf(200));
+
+        account.withdraw(BigDecimal.valueOf(700));
+
+        assertEquals(BigDecimal.valueOf(-200), account.getBalance());
+    }
+
+    @Test
+    @DisplayName("Withdrawal cannot exceed the overdraft limit")
+    void shouldThrowWhenExceedingOverdraftLimit() {
+        CurrentAccount account = new CurrentAccount(
+                "00123456", "Arya",
+                BigDecimal.valueOf(500), BigDecimal.valueOf(200));
+
+        assertThrows(IllegalStateException.class, () ->
+                account.withdraw(BigDecimal.valueOf(701)));
+
+        assertEquals(BigDecimal.valueOf(500), account.getBalance());
+    }
 }

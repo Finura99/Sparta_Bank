@@ -53,4 +53,23 @@ public abstract class BankAccount {
 
         balance = balance.add(amount);
     }
+
+    public void withdraw(BigDecimal amount) {
+
+        if (amount == null || amount.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new IllegalArgumentException("Withdraw amount cannot be negative");
+        }
+
+        BigDecimal newBalance = balance.subtract(amount);
+
+        if (newBalance.compareTo(getMinBalance()) < 0) {
+            throw new IllegalStateException("Insufficient funds");
+        }
+
+        balance = newBalance;
+
+    }
+
+    protected abstract BigDecimal getMinBalance();
+
 }
