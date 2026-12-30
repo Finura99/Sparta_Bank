@@ -1,7 +1,6 @@
 package com.sparta.banking;
 
 import java.math.BigDecimal;
-import java.util.Objects;
 
 public abstract class BankAccount {
 
@@ -44,5 +43,14 @@ public abstract class BankAccount {
 
     public BigDecimal getBalance() {
         return balance;
+    }
+
+    public void deposit(BigDecimal amount) {
+
+        if (amount == null || amount.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new IllegalArgumentException("Deposit amount must be greater than zero");
+        }
+
+        balance = balance.add(amount);
     }
 }

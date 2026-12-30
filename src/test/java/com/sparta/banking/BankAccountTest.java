@@ -99,6 +99,72 @@ public class BankAccountTest {
         assertEquals(BigDecimal.valueOf(200), account.getOverdraftLimit());
     }
 
+    @Test
+    @DisplayName("Deposit increases the existing balance")
+    void shouldIncreaseBalanceWhenDepositing() {
+        // Arrange
+        CurrentAccount account = new CurrentAccount(
+                "00123456", "Arya",
+                BigDecimal.valueOf(500), BigDecimal.ZERO);
+
+        // Act
+        account.deposit(BigDecimal.valueOf(200));
+
+        // Assert
+        assertEquals(BigDecimal.valueOf(700), account.getBalance());
+    }
+
+    @Test
+    @DisplayName("Deposit works with a zero opening balance")
+    void shouldDepositIntoZeroBalanceAccount() {
+        CurrentAccount account = new CurrentAccount(
+                "00123456", "Arya",
+                BigDecimal.ZERO, BigDecimal.ZERO);
+
+        account.deposit(BigDecimal.valueOf(100));
+
+        assertEquals(BigDecimal.valueOf(100), account.getBalance());
+    }
+
+    @Test
+    @DisplayName("Deposit amount cannot be zero")
+    void shouldThrowWhenDepositIsZero() {
+        CurrentAccount account = new CurrentAccount(
+                "00123456", "Arya",
+                BigDecimal.valueOf(500), BigDecimal.ZERO);
+
+        assertThrows(IllegalArgumentException.class, () ->
+                account.deposit(BigDecimal.ZERO));
+
+        assertEquals(BigDecimal.valueOf(500), account.getBalance());
+    }
+
+    @Test
+    @DisplayName("Deposit amount cannot be negative")
+    void shouldThrowWhenDepositIsNegative() {
+        CurrentAccount account = new CurrentAccount(
+                "00123456", "Arya",
+                BigDecimal.valueOf(500), BigDecimal.ZERO);
+
+        assertThrows(IllegalArgumentException.class, () ->
+                account.deposit(BigDecimal.valueOf(-50)));
+
+        assertEquals(BigDecimal.valueOf(500), account.getBalance());
+    }
+
+    @Test
+    @DisplayName("Deposit amount cannot be null")
+    void shouldThrowWhenDepositIsNull() {
+        CurrentAccount account = new CurrentAccount(
+                "00123456", "Arya",
+                BigDecimal.valueOf(500), BigDecimal.ZERO);
+
+        assertThrows(IllegalArgumentException.class, () ->
+                account.deposit(null));
+
+        assertEquals(BigDecimal.valueOf(500), account.getBalance());
+    }
+
 
 
 }
