@@ -67,7 +67,6 @@ public abstract class BankAccount {
         }
 
         balance = newBalance;
-
     }
 
     protected abstract BigDecimal getMinBalance();
