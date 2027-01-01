@@ -1,18 +1,14 @@
-package com.sparta.banking.Main;
-
-import com.sparta.banking.BankAccount;
-import com.sparta.banking.CurrentAccount;
-import com.sparta.banking.SavingsAccount;
+package com.sparta.banking;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
-public class main {
+public class Main {
 
     public static void main(String[] args) {
         BankAccount currentAccount = new CurrentAccount("0123456789", "Arya",
-                                     BigDecimal.valueOf(100), BigDecimal.valueOf(5));
+                                     BigDecimal.valueOf(100), BigDecimal.valueOf(100));
 
         BankAccount savingsAccount = new SavingsAccount("0987654321", "Arya",
                                 BigDecimal.valueOf(100), BigDecimal.valueOf(5));
@@ -33,8 +29,7 @@ public class main {
                 System.out.println(e.getMessage());
             }
 
-            System.out.println(account.getBalance());
-            // prints the closing balance
+            System.out.println("Closing balance: £" + account.getBalance());
 
             if (account instanceof SavingsAccount savings) {
                 System.out.println("Interest earned: £" + savings.calculateInterest());
